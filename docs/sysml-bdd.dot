@@ -1,0 +1,25 @@
+digraph BDD {
+ graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.38, ranksep=0.62, label="bdd [Sistema] Supervisión de Paramentos Verticales\nModelo conceptual propuesto · pendiente de validación", labelloc=t, fontname="DejaVu Sans", fontsize=14];
+ node [shape=box, style="filled", fillcolor="#f3f6fa", color="#445569", fontname="DejaVu Sans", fontsize=10, margin="0.13,0.10"];
+ edge [color="#445569", fontname="DejaVu Sans", fontsize=9, arrowsize=0.8];
+ system [label="«block»\nSistema SPV"];
+ leaf [label="«block»\nNodo sensor"];
+ gw [label="«block»\nGateway"];
+ device [label="«block»\nDispositivo de monitorización"];
+ esp [label="«block»\nESP32-WROOM-32"];
+ hygro [label="«block»\nPmod HYGRO"];
+ aqs [label="«block»\nPmod AQS"];
+ mic [label="«block»\nPmod MIC3"];
+ als [label="«block»\nPmod ALS"];
+ tb [label="«block»\nThingsBoard\n(sistema externo)", fillcolor="#fff6e3"];
+ tg [label="«block»\nTelegram\n(sistema externo)", fillcolor="#fff6e3"];
+ system -> leaf [dir=back, arrowtail=diamond, label="1 en prototipo"];
+ system -> gw [dir=back, arrowtail=diamond, label="1 en prototipo"];
+ {rank=same; leaf; gw; tb; tg;}
+ leaf -> gw [dir=none,label="ESP-NOW",constraint=false];
+ gw -> tb [dir=none,label="MQTT",constraint=false];
+ tb -> tg [dir=none,label="API / reglas",constraint=false];
+ leaf -> device [arrowhead=empty];
+ gw -> device [arrowhead=empty];
+ device -> {esp hygro aqs mic als} [dir=back,arrowtail=diamond];
+}
