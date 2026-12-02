@@ -7,7 +7,6 @@ ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 
 - **Identificador:** SBC25M02
 - **Curso académico:** 2025/2026
-- **Repositorio:** [esp32-environmental-monitoring](https://github.com/leonidasdev/esp32-environmental-monitoring)
 - **Sitio del grupo:** [SharePoint SBC25M02](https://upm365.sharepoint.com/sites/SBC25M02)
 
 | Miembro | Nombre y apellidos |
