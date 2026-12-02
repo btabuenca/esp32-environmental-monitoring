@@ -27,9 +27,6 @@ La entrega contempla dos dispositivos basados en ESP32: un nodo sensor y un gate
 
 ## 4. Lista de componentes (Bill of Materials, BOM)
 
-
-## 4. Lista de componentes (Bill of Materials, BOM)
-
 | Componente / modelo | Fabricante | Ref. fabricante | Cantidad | Función | Proveedor |
 | --- | --- | --- | ---: | --- | --- |
 | ESP32-WROOM-32 (placa de desarrollo) | Seeit* | ESP32-DEV-30P | 2 | Procesamiento y comunicaciones | [RS 286-3990](https://es.rs-online.com/web/p/kits-de-desarrollo-de-microcontroladores/2863990) |
