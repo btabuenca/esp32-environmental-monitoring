@@ -90,7 +90,7 @@ GPIO32 y GPIO33 se indican explícitamente en la memoria (p. 5). El resto se ha 
 
 ## 7. Casos de uso y vídeos demostrativos
 
-**[Vídeo general del proyecto en SharePoint](https://upm365.sharepoint.com/:v:/s/SBC25M02/IQAL5uSFyIjdT7-Fa2EB3m3uASj1YkSsfcDFw9BjXefgryU?e=B9o63v)**
+**[Vídeo general del proyecto en SharePoint](https://upm365.sharepoint.com/:v:/s/SBC25M02/IQAL5uSFyIjdT7-Fa2EB3m3uAR3wVDE88ADyVxjUgySCy08?e=O1TaAy)**
 
 La memoria aporta un vídeo general. Los siguientes casos se han formulado a partir de las funciones documentadas; falta comprobar el vídeo, asignar marcas temporales y registrar el resultado de cada prueba.
 
