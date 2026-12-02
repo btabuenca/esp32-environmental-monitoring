@@ -7,6 +7,7 @@ ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 
 - **Identificador:** SBC25M02
 - **Curso académico:** 2025/2026
+- **Repositorio:** [esp32-environmental-monitoring](https://github.com/btabuenca/esp32-environmental-monitoring)
 - **Sitio del grupo:** [SharePoint SBC25M02](https://upm365.sharepoint.com/sites/SBC25M02)
 
 | Miembro | Nombre y apellidos |
@@ -44,19 +45,49 @@ Los componentes figuran en el inventario de la asignatura. La alimentación exte
 
 ## 5. Arquitectura del sistema (SysML)
 
-### 5.1. Diagrama de componentes
+### 5.1. Diagrama de definición de bloques (BDD)
 
-![Diagrama conceptual de definición de bloques](docs/img/sysml-bdd.svg)
+![BDD del sistema](docs/img/sysml-bdd.svg)
 
-*Propuesta de BDD con notación de bloques SysML, derivada de la memoria y la presentación. No es un modelo SysML original del grupo ni ha sido validado en una herramienta de modelado SysML.*
+El nodo y el gateway especializan un dispositivo SPV común, equipado con ESP32, firmware y cuatro sensores. El prototipo incluye un ejemplar de cada rol.
 
-- [Fuente editable del dibujo (Graphviz DOT)](docs/sysml-bdd.dot). Pendiente: modelo SysML nativo e IBD con puertos y flujos.
-- **Nodo sensor:** adquisición, almacenamiento temporal y envío de lecturas al gateway mediante la red ESP-NOW.
-- **Gateway:** adquisición propia, recepción de lecturas, conexión Wi-Fi a Internet y comunicación con ThingsBoard mediante MQTT.
-- **ThingsBoard:** telemetría, visualización, reglas y alarmas; integración con Telegram.
-- **Telegram:** notificaciones y consulta de la última telemetría de un dispositivo.
+[Versión PNG](docs/img/sysml-bdd.png) · [Fuente editable DOT](docs/sysml-bdd.dot)
 
-Según la presentación, el ULP realiza lecturas cada 10 segundos y el nodo transmite lotes aproximadamente cada minuto. El búfer RTC almacena hasta 350 lecturas (unos 58 minutos de muestreo sin conexión). El sistema asigna marcas temporales Unix a las lecturas y usa sincronización NTP.
+### 5.2. Diagrama de bloques internos (IBD)
+
+![Interfaces del sistema](docs/img/sysml-ibd.svg)
+
+Topología lógica en estrella sobre ESP-NOW: los nodos intercambian información con el gateway, que conecta con ThingsBoard. Telegram se integra a través de las reglas de ThingsBoard, no directamente con el ESP32.
+
+[Versión PNG](docs/img/sysml-ibd.png) · [Fuente editable DOT](docs/sysml-ibd.dot)
+
+### 5.3. Arquitectura lógica del firmware
+
+![Módulos del firmware](docs/img/sysml-firmware.svg)
+
+[Versión PNG](docs/img/sysml-firmware.png) · [Fuente editable DOT](docs/sysml-firmware.dot)
+
+Los diagramas son vistas conceptuales con notación inspirada en SysML, no modelos SysML nativos. Las dependencias software representan responsabilidades y flujos documentados, no un grafo de llamadas verificado.
+
+Según la presentación, el ULP realiza lecturas cada 10 segundos y el nodo transmite lotes aproximadamente cada minuto. El búfer RTC almacena hasta 350 lecturas (unos 58 minutos de muestreo sin conexión). El sistema asigna marcas temporales Unix a las lecturas y usa sincronización NTP. Los intervalos y la capacidad del búfer coinciden con la configuración entregada.
+
+### 5.4. Parámetros técnicos del firmware
+
+| Parámetro | Valor configurado | Referencia |
+| --- | --- | --- |
+| ESP-IDF | 5.5.1 | [dependencies.lock](dependencies.lock) |
+| Firmware | 9 | [CMakeLists.txt](CMakeLists.txt) |
+| Componentes `wmesh` y `thingsboard` | 0.1.0 | [dependencies.lock](dependencies.lock) |
+| Cifrado de red | ChaCha20-Poly1305 | [sdkconfig](sdkconfig) |
+| Intervalo de muestreo | 10 s | [sdkconfig](sdkconfig) |
+| Intervalo de despertar | 1 min | [sdkconfig](sdkconfig) |
+| Búfer de lecturas | 350 | [sdkconfig](sdkconfig) |
+| Dirección I²C Pmod AQS | `0x5B` | [sdkconfig](sdkconfig) |
+| Dirección I²C Pmod HYGRO | `0x40` | [sdkconfig](sdkconfig) |
+| Fragmento OTA | 128 bytes | [sdkconfig](sdkconfig) |
+| Particiones OTA | `ota_0`, `ota_1` (1792 KiB cada una) | [partitions.csv](partitions.csv) |
+
+Estos valores corresponden a los archivos entregados; no constituyen una comprobación en ejecución.
 
 ## 6. Diseño electrónico y conexiones
 
@@ -83,11 +114,11 @@ El circuito combina dos sensores I²C y dos SPI, alimentados a 3,3 V según el d
 | GND | Todos los Pmod | GND | Masa común |
 | GND | Pmod AQS | W/R | Conexión a masa según el esquema |
 
-GPIO32 y GPIO33 se indican explícitamente en la memoria (p. 5). El resto se ha transcrito del esquema electrónico (p. 4 y diapositiva 7). Es necesario contrastar todo el pinout, la configuración de los puentes del AQS y las conexiones de la cadena I²C con el firmware y el montaje real antes de reproducir el circuito.
+Los seis GPIO de señal coinciden con `CONFIG_SPV_SENSOR_*_GPIO` en [sdkconfig](sdkconfig). Las conexiones de alimentación y los puentes del AQS proceden del esquema y requieren comprobación física. El README original de los estudiantes publica un pinout diferente; prevalece aquí la configuración entregada.
 
 ## 7. Casos de uso y vídeos demostrativos
 
-**[Vídeo general del proyecto en SharePoint](https://upm365.sharepoint.com/:v:/s/SBC25M02/IQAL5uSFyIjdT7-Fa2EB3m3uAR3wVDE88ADyVxjUgySCy08?e=O1TaAy)**
+**🎬 [Vídeo general del proyecto en SharePoint](https://upm365.sharepoint.com/:v:/s/SBC25M02/IQAL5uSFyIjdT7-Fa2EB3m3uAR3wVDE88ADyVxjUgySCy08?e=O1TaAy)**
 
 La memoria aporta un vídeo general. Los siguientes casos se han formulado a partir de las funciones documentadas; falta comprobar el vídeo, asignar marcas temporales y registrar el resultado de cada prueba.
 
@@ -119,6 +150,21 @@ Estado provisional basado en la documentación: **Sí** significa que la funcion
 | Actualización remota de firmware (OTA) | Sí | Comprobación de versiones desde ThingsBoard; falta evidencia de actualización completa y alcance a nodos (CU-06) |
 | Estrategias de ahorro de consumo | Sí | Deep sleep, ULP y envío por lotes (CU-07) |
 
+### 8.0. Trazabilidad de los retos al código
+
+Rutas relativas según el [árbol publicado por los autores](https://github.com/leonidasdev/esp32-environmental-monitoring#project-structure). Pendiente verificar la existencia y contenido de cada archivo en este repositorio. Los archivos de configuración sí se han inspeccionado.
+
+| Funcionalidad | Implementación documentada | Evidencia |
+| --- | --- | --- |
+| Sensores | [Inicialización](main/sensors/sensors.c), [ULP](main/sensors/ulp.S), [I²C](main/sensors/i2c.S), [SPI](main/sensors/spi.S) | [Configuración GPIO](sdkconfig), CU-02 |
+| Red ESP-NOW | [wmesh](components/wmesh/), [cifrado](components/wmesh/src/encryption.c) | CU-02 |
+| IoT | [Cliente MQTT](components/thingsboard/src/connection.c), [telemetría](components/thingsboard/src/gateway_telemetry.c), [gateway](main/nodes/gateway.c) | CU-02, CU-03 |
+| Paneles y reglas | Configuración externa ThingsBoard; exportaciones JSON no aportadas | CU-03, CU-04 |
+| Access Point | [Provisioning](main/config/provisioning.c), [servidor HTTP](main/webserver/webserver.c), [formulario](fs/web/index.htm), [persistencia](main/config/persistence.c) | CU-01 |
+| Telegram uni/bidireccional | Rule chains externas; no se atribuye un archivo Telegram al firmware | CU-04, CU-05 |
+| OTA | [Metadatos](components/thingsboard/src/ota.c), [servicio](main/services/ota.c), [Flash](main/ota/ota.c), [particiones](partitions.csv) | CU-06 |
+| Bajo consumo | [Nodo](main/nodes/node.c), [gestión ULP](main/sensors/ulp.c), [programa ULP](main/sensors/ulp.S) | CU-07 |
+
 ### 8.1. Punto de acceso y configuración
 
 ![Interfaz de configuración del punto de acceso](docs/img/configuracion-ap.jpg)
@@ -141,7 +187,7 @@ El bot envía telemetría y notificaciones, y admite consultas de la última lec
 
 ### 8.4. OTA y bajo consumo
 
-La presentación (diap. 8) muestra registros de comprobación de versiones OTA, sin una actualización nueva en esa captura. Se debe aportar una prueba de actualización completa y confirmar si afecta también a los nodos sensores.
+La presentación (diap. 8) muestra registros de comprobación de versiones OTA, sin una actualización nueva en esa captura. El README original describe distribución OTA a nodos mediante ESP-NOW. La configuración entregada fija fragmentos de 128 bytes y servicio OTA 2. La tabla de particiones reserva dos slots de 0x1C0000 bytes (1792 KiB cada uno); se debe aportar una prueba de actualización completa.
 
 La diapositiva 9 reporta 15 µA en deep sleep, 85 mA en modo activo, un ciclo de actividad del 2,17 % y una corriente media de 1,86 mA por nodo. Estas cifras son valores declarados en la presentación; no se aporta método de medición, por lo que no deben considerarse medidas verificadas del conjunto con sensores. Pendiente: medir consumo real y duración de batería bajo condiciones especificadas.
 
@@ -194,8 +240,18 @@ La memoria contiene una planificación de siete semanas, no un registro de horas
 - **Componentes propios documentados:** `wmesh` y `thingsboard` (v0.1.0, según la presentación).
 - **Protocolos e interfaces:** Wi-Fi, ESP-NOW, MQTT, HTTP, SNTP, I²C y SPI.
 - **Configuración:** NVS y servidor web integrado.
-- **Compilación, carga y versiones exactas:** pendientes de revisar el repositorio y el código fuente. No publicar claves de red, contraseñas ni tokens.
+- **Versiones:** ESP-IDF 5.5.1 según [dependencies.lock](dependencies.lock), firmware 9 según [CMakeLists.txt](CMakeLists.txt). No publicar claves de red, contraseñas ni tokens.
+
+```bash
+git clone https://github.com/btabuenca/esp32-environmental-monitoring.git
+cd esp32-environmental-monitoring
+idf.py menuconfig
+idf.py build
+idf.py -p PUERTO flash monitor
+```
+
+Sustituir `PUERTO` por el puerto serie real. Procedimiento basado en el README original, no ejecutado en esta revisión. Configurar el dispositivo mediante el AP y el portal `http://192.168.4.1`; asignar rol, nombre y parámetros de red. Revisar credenciales locales antes de compilar o publicar.
 
 ---
 
-**Fuentes de este ejemplo:** memoria `ProyectoFinalSBCM02.docx` (pp. 1–8) y presentación `PresentacionSBCM02.pptx` (diap. 3–10). Las fotografías y capturas se han extraído de los documentos originales. Los casos de uso, la tabla de retos y el borrador de arquitectura se han organizado para este README.
+**Fuentes de este ejemplo:** memoria `ProyectoFinalSBCM02.docx` (pp. 1–8) y presentación `PresentacionSBCM02.pptx` (diap. 3–10). También se han consultado `sdkconfig`, `dependencies.lock`, `CMakeLists.txt` y `partitions.csv` entregados, y el árbol de módulos descrito en el README original. Los enlaces a archivos C y ensamblador no se han verificado en el repositorio de destino. Las fotografías y capturas se han extraído de los documentos originales. Los casos de uso, la tabla de retos y el borrador de arquitectura se han organizado para este README.
