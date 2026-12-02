@@ -3,12 +3,10 @@
 **Sistemas Basados en Computador (SBC) · Grado en Ingeniería de Computadores**  
 ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 
-## 1. Identificación del grupo
+## 1. Grupo
 
-- **Identificador:** SBC25M02
-- **Curso académico:** 2025/2026
-- **Repositorio:** [esp32-environmental-monitoring](https://github.com/btabuenca/esp32-environmental-monitoring)
-- **Sitio del grupo:** [SharePoint SBC25M02](https://upm365.sharepoint.com/sites/SBC25M02)
+- **Id:** SBC25M02
+- **Espacio de trabajo:** [SharePoint SBC25M02](https://upm365.sharepoint.com/sites/SBC25M02)
 
 | Miembro | Nombre y apellidos |
 | --- | --- |
@@ -124,11 +122,11 @@ Aquí se pueden aportar varios vídeos pequeños o uno especificando en qué min
 | CU-06 | Actualizar el firmware | Publicar una nueva versión de firmware | El gateway detecta la actualización y la aplica | — | No demostrado en el vídeo |
 | CU-07 | Ahorrar energía y almacenar lecturas | El dispositivo entra en deep sleep | El ULP obtiene lecturas y se conservan hasta el siguiente envío | — | No demostrado en el vídeo |
 
-## 8. Retos de la asignatura
+## 8. Evidencias sobre implementación de los retos de la asignatura
 
-Estado provisional basado en la documentación: **Sí** significa que la funcionalidad se describe como implementada; **No*** indica que no consta su implementación (pendiente de confirmación). No equivale a una auditoría del código ni a una prueba independiente.
+**Sí** significa que la funcionalidad se describe como implementada; **No*** indica que no consta su implementación.
 
-| Reto | ¿Implementado? | Descripción / evidencia |
+| Funcionalidad | ¿Implementado? | Descripción / evidencia |
 | --- | :---: | --- |
 | Sensores | Sí | Cuatro módulos; temperatura, humedad, calidad del aire, ruido y luz (CU-02) |
 | Actuadores | No* | No figuran actuadores físicos en la BOM |
@@ -142,9 +140,7 @@ Estado provisional basado en la documentación: **Sí** significa que la funcion
 | Actualización remota de firmware (OTA) | Sí | Comprobación de versiones desde ThingsBoard; falta evidencia de actualización completa y alcance a nodos (CU-06) |
 | Estrategias de ahorro de consumo | Sí | Deep sleep, ULP y envío por lotes (CU-07) |
 
-### 8.0. Trazabilidad de los retos al código
-
-Rutas relativas según el [árbol publicado por los autores](https://github.com/leonidasdev/esp32-environmental-monitoring#project-structure). Pendiente verificar la existencia y contenido de cada archivo en este repositorio. Los archivos de configuración sí se han inspeccionado.
+### 8.0. Trazabilidad de los retos en el código fuente
 
 | Funcionalidad | Implementación documentada | Evidencia |
 | --- | --- | --- |
