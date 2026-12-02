@@ -3,9 +3,7 @@
 **Sistemas Basados en Computador (SBC) · Grado en Ingeniería de Computadores**  
 ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 
-## 1. Grupo
-
-- **Id:** SBC25M02
+## 1. Grupo: SBC25M02
 - **Espacio de trabajo:** [SharePoint SBC25M02](https://upm365.sharepoint.com/sites/SBC25M02)
 
 | Miembro | Nombre y apellidos |
@@ -25,21 +23,22 @@ La entrega contempla dos dispositivos basados en ESP32: un nodo sensor y un gate
 
 ![Montaje real del prototipo sobre protoboard](docs/img/prototipo.jpg)
 
-*Fotografía del montaje incluida en la memoria del proyecto (p. 2).*
+*Incluir la fotografía que mejor ilustre el proyecto.*
 
 ## 4. Lista de componentes (Bill of Materials, BOM)
 
-| Ref. | Componente / modelo | Cantidad total | Función |
-| --- | --- | ---: | --- |
-| U1–U2 | ESP32-WROOM-32 | 2 | Procesamiento y comunicaciones |
-| S1–S2 | Pmod HYGRO (HDC1080) | 2 | Temperatura y humedad (I²C) |
-| S3–S4 | Digilent Pmod AQS (410-386) | 2 | Calidad del aire / indicador de CO₂ (I²C) |
-| S5–S6 | Pmod MIC3 | 2 | Ruido ambiental (SPI) |
-| S7–S8 | Pmod ALS | 2 | Luminosidad (SPI) |
-| M1–M2 | Protoboard | 2 | Montaje y conexiones |
-| M3 | Cables Dupont macho-macho | No indicada | Interconexión |
 
-Los componentes figuran en el inventario de la asignatura. La alimentación externa, las cantidades de cables y las hojas de datos quedan pendientes de documentar. La presentación contiene una errata al repetir Pmod HYGRO en la fila de CO₂: se ha utilizado el modelo Pmod AQS que figura en la BOM y en el esquema de la memoria. Queda por confirmar en el código la naturaleza exacta del valor de CO₂ reportado y su conversión.
+## 4. Lista de componentes (Bill of Materials, BOM)
+
+| Componente / modelo | Fabricante | Ref. fabricante | Cantidad | Función | Proveedor |
+| --- | --- | --- | ---: | --- | --- |
+| ESP32-WROOM-32 (placa de desarrollo) | Seeit* | ESP32-DEV-30P | 2 | Procesamiento y comunicaciones | [RS 286-3990](https://es.rs-online.com/web/p/kits-de-desarrollo-de-microcontroladores/2863990) |
+| Pmod HYGRO (HDC1080) | Digilent | 410-347 | 2 | Temperatura y humedad (I²C) | [RS 136-8072](https://es.rs-online.com/web/p/kits-de-desarrollo-de-sensores/1368072) |
+| Pmod AQS (CCS811) | Digilent | 410-386 | 2 | Calidad del aire y CO₂ equivalente (I²C) | [RS 193-2601](https://es.rs-online.com/web/p/kits-de-desarrollo-de-sensores/1932601) |
+| Pmod MIC3 | Digilent | 410-312 | 2 | Ruido ambiental (SPI) | [DigiKey](https://www.digikey.es/en/products/detail/digilent-inc/410-312/5246044) |
+| Pmod ALS | Digilent | 410-286 | 2 | Luminosidad (SPI) | [RS 134-6463](https://es.rs-online.com/web/p/kits-de-desarrollo-de-sensores/1346463) |
+| Protoboard de 830 puntos | RS PRO* | — | 2 | Montaje y conexiones | [RS 144-718](https://es.rs-online.com/web/p/placas-de-prueba/0144718) |
+| Cables Dupont macho-macho | RS PRO* | — | No indicada | Interconexión | [RS 555-915](https://es.rs-online.com/web/p/cables-de-puente-para-placas-de-pruebas/0555915) |
 
 ## 5. Arquitectura del sistema (SysML)
 
