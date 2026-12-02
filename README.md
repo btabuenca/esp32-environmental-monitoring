@@ -46,17 +46,18 @@ Los componentes figuran en el inventario de la asignatura. La alimentación exte
 
 ### 5.1. Diagrama de componentes
 
-![Diagrama conceptual de definición de bloques](docs/img/sysml-bdd.svg)
+![Arquitectura de bloques SysML del firmware y sus interfaces externas](docs/img/sysml-bdd.svg)
 
-*Propuesta de BDD con notación de bloques SysML, derivada de la memoria y la presentación. No es un modelo SysML original del grupo ni ha sido validado en una herramienta de modelado SysML.*
+*Vista de arquitectura en notación de bloques SysML (BDD), con flujos principales para facilitar la lectura. Los componentes y enlaces se han contrastado con el firmware; el dibujo Graphviz no es un modelo SysML nativo ni ha sido validado en una herramienta de modelado.*
 
-- [Fuente editable del dibujo (Graphviz DOT)](docs/sysml-bdd.dot). Pendiente: modelo SysML nativo e IBD con puertos y flujos.
-- **Nodo sensor:** adquisición, almacenamiento temporal y envío de lecturas al gateway mediante la red ESP-NOW.
-- **Gateway:** adquisición propia, recepción de lecturas, conexión Wi-Fi a Internet y comunicación con ThingsBoard mediante MQTT.
-- **ThingsBoard:** telemetría, visualización, reglas y alarmas; integración con Telegram.
-- **Telegram:** notificaciones y consulta de la última telemetría de un dispositivo.
+- [Fuente editable del diagrama (Graphviz DOT)](docs/sysml-bdd.dot).
+- **Componentes comunes:** `app_main` selecciona el rol desde la configuración persistida en NVS. Si falta la configuración, se inicia el punto de acceso y el servidor HTTP de aprovisionamiento.
+- **Nodo sensor:** combina la aplicación de nodo, los sensores y el ULP, el búfer RTC y el sueño profundo. Envía telemetría al gateway; recibe anuncios, órdenes de sueño y bloques OTA mediante ESP-NOW/WMesh.
+- **Gateway:** ejecuta su propio subsistema de sensores, recibe telemetría por ESP-NOW y la publica en ThingsBoard mediante MQTT. Usa Wi-Fi y SNTP; descarga su actualización mediante HTTPS y distribuye firmware a los nodos por ESP-NOW.
+- **Sistemas externos:** los sensores se conectan por I²C/SPI; el navegador accede al aprovisionamiento por HTTP; ThingsBoard y el servidor HTTPS de firmware están fuera del firmware del repositorio.
+- **Telegram:** no hay cliente Telegram en el firmware; la integración descrita en este README corresponde a la plataforma/reglas externas de ThingsBoard.
 
-Según la presentación, el ULP realiza lecturas cada 10 segundos y el nodo transmite lotes aproximadamente cada minuto. El búfer RTC almacena hasta 350 lecturas (unos 58 minutos de muestreo sin conexión). El sistema asigna marcas temporales Unix a las lecturas y usa sincronización NTP.
+El diagrama representa las funciones implementadas en el código, no la topología de despliegue completa. Los intervalos de muestreo y la capacidad del búfer dependen de la configuración compilada.
 
 ## 6. Diseño electrónico y conexiones
 
