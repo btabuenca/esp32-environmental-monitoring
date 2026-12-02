@@ -3,8 +3,6 @@
 **Sistemas Basados en Computador (SBC) · Grado en Ingeniería de Computadores**  
 ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 
-> Ejemplo de README elaborado a partir de la memoria y la presentación del grupo. Borrador pendiente de contraste con el código fuente y de validación por el equipo.
-
 ## 1. Identificación del grupo
 
 - **Identificador:** SBC25M02
