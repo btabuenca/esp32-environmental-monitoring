@@ -1,25 +1,59 @@
-digraph BDD {
- graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.38, ranksep=0.62, label="bdd [Sistema] Supervisión de Paramentos Verticales\nModelo conceptual propuesto · pendiente de validación", labelloc=t, fontname="DejaVu Sans", fontsize=14];
- node [shape=box, style="filled", fillcolor="#f3f6fa", color="#445569", fontname="DejaVu Sans", fontsize=10, margin="0.13,0.10"];
- edge [color="#445569", fontname="DejaVu Sans", fontsize=9, arrowsize=0.8];
- system [label="«block»\nSistema SPV"];
- leaf [label="«block»\nNodo sensor"];
- gw [label="«block»\nGateway"];
- device [label="«block»\nDispositivo de monitorización"];
- esp [label="«block»\nESP32-WROOM-32"];
- hygro [label="«block»\nPmod HYGRO"];
- aqs [label="«block»\nPmod AQS"];
- mic [label="«block»\nPmod MIC3"];
- als [label="«block»\nPmod ALS"];
- tb [label="«block»\nThingsBoard\n(sistema externo)", fillcolor="#fff6e3"];
- tg [label="«block»\nTelegram\n(sistema externo)", fillcolor="#fff6e3"];
- system -> leaf [dir=back, arrowtail=diamond, label="1 en prototipo"];
- system -> gw [dir=back, arrowtail=diamond, label="1 en prototipo"];
- {rank=same; leaf; gw; tb; tg;}
- leaf -> gw [dir=none,label="ESP-NOW",constraint=false];
- gw -> tb [dir=none,label="MQTT",constraint=false];
- tb -> tg [dir=none,label="API / reglas",constraint=false];
- leaf -> device [arrowhead=empty];
- gw -> device [arrowhead=empty];
- device -> {esp hygro aqs mic als} [dir=back,arrowtail=diamond];
+digraph SPV {
+	graph [
+		rankdir=TB,
+		bgcolor="white",
+		pad=0.25,
+		nodesep=0.48,
+		ranksep=0.72,
+		label="bdd [Sistema] Supervisión de Paramentos Verticales\nArquitectura derivada del firmware del repositorio",
+		labelloc=t,
+		fontname="DejaVu Sans",
+		fontsize=16,
+		splines=polyline
+	];
+	node [
+		shape=box,
+		style="rounded,filled",
+		fillcolor="#f3f6fa",
+		color="#445569",
+		fontname="DejaVu Sans",
+		fontsize=11,
+		margin="0.16,0.12"
+	];
+	edge [
+		color="#445569",
+		fontname="DejaVu Sans",
+		fontsize=10,
+		arrowsize=0.8
+	];
+
+	subgraph cluster_spv {
+		label="«block» Sistema SPV · ESP-IDF / FreeRTOS";
+		color="#7b8da3";
+		style="rounded";
+		fontname="DejaVu Sans";
+		fontsize=12;
+
+		common [label="«block» Firmware común\nArranque y selector de rol · main/project.c\nProvisionamiento AP + HTTP · config/provisioning.c\nConfiguración NVS · config/persistence.c"];
+		sensor_node [label="«block» Nodo sensor · ESP32-WROOM-32\nAplicación: nodes/node.c\nSensores + ULP: sensors/*\nWMesh + servicios de telemetría / gateway / OTA\nBúfer RTC y deep sleep"];
+		gateway [label="«block» Gateway · ESP32-WROOM-32\nAplicación: nodes/gateway.c · Sensores + ULP\nWMesh + servicios de telemetría / gateway / OTA\nWi-Fi STA + SNTP · ThingsBoard MQTT\nDescarga OTA HTTPS"];
+
+		common -> sensor_node [style=dashed, label="rol nodo / configuración"];
+		common -> gateway [style=dashed, label="rol gateway / configuración"];
+		sensor_node -> gateway [dir=both, label="ESP-NOW / WMesh\ntelemetría · control · OTA"];
+	}
+
+	browser [label="«block» Navegador\ncliente externo", fillcolor="#fff6e3"];
+	sensors [label="«block» Sensores ambientales\nHYGRO / AQS (I²C)\nMIC3 / ALS (SPI)", fillcolor="#fff6e3"];
+	network [label="«block» Wi-Fi / Internet\ninfraestructura externa", fillcolor="#fff6e3"];
+	thingsboard [label="«block» ThingsBoard\nplataforma externa", fillcolor="#fff6e3"];
+	ota_server [label="«block» Servidor de firmware\nURL HTTPS configurada", fillcolor="#fff6e3"];
+
+	browser -> common [label="HTTP por AP"];
+	sensors -> sensor_node [label="I²C / SPI"];
+	sensors -> gateway [label="I²C / SPI"];
+	gateway -> network [label="Wi-Fi STA · SNTP"];
+	gateway -> thingsboard [label="MQTT · telemetría / metadata OTA"];
+	gateway -> ota_server [label="HTTPS OTA"];
+	thingsboard -> ota_server [style=dashed, label="URL del firmware"];
 }
