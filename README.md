@@ -114,15 +114,15 @@ El circuito combina dos sensores I²C y dos SPI, alimentados a 3,3 V según el d
 
 Aquí se pueden aportar varios vídeos pequeños o uno especificando en qué minuto:segundo está cada caso de uso
 
-| ID | Caso de uso | Acción del usuario o evento | Resultado esperado | Vídeo / minuto |
-| --- | --- | --- | --- | --- |
-| CU-01 | Configurar un dispositivo | Conectarse al AP y seleccionar nombre y rol | Se guardan los parámetros y se inicia con el rol elegido | Pendiente |
-| CU-02 | Recoger y enviar telemetría | El nodo realiza lecturas y las envía al gateway | Las lecturas llegan a ThingsBoard con fecha y dispositivo | Pendiente |
-| CU-03 | Consultar datos ambientales | Abrir el panel del nodo | Se visualizan valores actuales e históricos | Pendiente |
-| CU-04 | Recibir una alerta | Se supera una condición de alarma de calidad del aire | ThingsBoard genera una alarma y Telegram notifica al usuario | Pendiente |
-| CU-05 | Consultar un nodo por Telegram | Enviar `/info <deviceName>` | El bot devuelve la última telemetría disponible | Pendiente |
-| CU-06 | Actualizar el firmware | Publicar una nueva versión de firmware | El gateway detecta la actualización y la aplica | Pendiente |
-| CU-07 | Ahorrar energía y almacenar lecturas | El dispositivo entra en deep sleep | El ULP obtiene lecturas y se conservan hasta el siguiente envío | Pendiente |
+| ID | Caso de uso | Acción del usuario o evento | Resultado esperado | Vídeo (MM:SS) | Evidencia visual |
+| --- | --- | --- | --- | :---: | --- |
+| CU-01 | Configurar un dispositivo | Conectarse al AP y seleccionar nombre y rol | Se guardan los parámetros y se inicia con el rol elegido | 00:45–01:20 | Parcial: formulario de configuración |
+| CU-02 | Recoger y enviar telemetría | El nodo realiza lecturas y las envía al gateway | Las lecturas llegan a ThingsBoard con fecha y dispositivo | 01:46–02:19 | Parcial: recepción de telemetrías |
+| CU-03 | Consultar datos ambientales | Abrir el panel del nodo | Se visualizan valores actuales e históricos | 01:21–02:07 | Sí: mapas, valores y gráficas |
+| CU-04 | Recibir una alerta | Se supera una condición de alarma de calidad del aire | ThingsBoard genera una alarma y Telegram notifica al usuario | 01:21–01:32 | Parcial: panel de alarmas |
+| CU-05 | Consultar un nodo por Telegram | Enviar `/info <deviceName>` | El bot devuelve la última telemetría disponible | 02:08–02:19 | Parcial: recepción de telemetrías sin mostrar el comando |
+| CU-06 | Actualizar el firmware | Publicar una nueva versión de firmware | El gateway detecta la actualización y la aplica | — | No demostrado en el vídeo |
+| CU-07 | Ahorrar energía y almacenar lecturas | El dispositivo entra en deep sleep | El ULP obtiene lecturas y se conservan hasta el siguiente envío | — | No demostrado en el vídeo |
 
 ## 8. Retos de la asignatura
 
