@@ -51,21 +51,15 @@ Los componentes figuran en el inventario de la asignatura. La alimentación exte
 
 El nodo y el gateway especializan un dispositivo SPV común, equipado con ESP32, firmware y cuatro sensores. El prototipo incluye un ejemplar de cada rol.
 
-[Versión PNG](docs/img/sysml-bdd.png) · [Fuente editable DOT](docs/sysml-bdd.dot)
-
 ### 5.2. Diagrama de bloques internos (IBD)
 
 ![Interfaces del sistema](docs/img/sysml-ibd.svg)
 
 Topología lógica en estrella sobre ESP-NOW: los nodos intercambian información con el gateway, que conecta con ThingsBoard. Telegram se integra a través de las reglas de ThingsBoard, no directamente con el ESP32.
 
-[Versión PNG](docs/img/sysml-ibd.png) · [Fuente editable DOT](docs/sysml-ibd.dot)
-
 ### 5.3. Arquitectura lógica del firmware
 
 ![Módulos del firmware](docs/img/sysml-firmware.svg)
-
-[Versión PNG](docs/img/sysml-firmware.png) · [Fuente editable DOT](docs/sysml-firmware.dot)
 
 Los diagramas son vistas conceptuales con notación inspirada en SysML, no modelos SysML nativos. Las dependencias software representan responsabilidades y flujos documentados, no un grafo de llamadas verificado.
 
