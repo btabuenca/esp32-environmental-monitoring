@@ -89,8 +89,7 @@ Estos valores corresponden a los archivos entregados; no constituyen una comprob
 
 ![Esquema de conexiones ESP32 y módulos Pmod](docs/img/esquema.png)
 
-- **Herramienta:** Cirkit Designer IDE (memoria, p. 4).
-- **Proyecto editable:** pendiente de incorporar.
+- **Herramienta:** Cirkit Designer IDE
 
 El circuito combina dos sensores I²C y dos SPI, alimentados a 3,3 V según el dibujo. Los sensores SPI comparten reloj y línea de datos de salida, con una selección independiente para cada uno.
 
@@ -108,13 +107,12 @@ El circuito combina dos sensores I²C y dos SPI, alimentados a 3,3 V según el d
 | GND | Todos los Pmod | GND | Masa común |
 | GND | Pmod AQS | W/R | Conexión a masa según el esquema |
 
-Los seis GPIO de señal coinciden con `CONFIG_SPV_SENSOR_*_GPIO` en [sdkconfig](sdkconfig). Las conexiones de alimentación y los puentes del AQS proceden del esquema y requieren comprobación física. El README original de los estudiantes publica un pinout diferente; prevalece aquí la configuración entregada.
 
 ## 7. Casos de uso y vídeos demostrativos
 
 **🎬 [Vídeo general del proyecto en SharePoint](https://upm365.sharepoint.com/:v:/s/SBC25M02/IQAL5uSFyIjdT7-Fa2EB3m3uAR3wVDE88ADyVxjUgySCy08?e=O1TaAy)**
 
-La memoria aporta un vídeo general. Los siguientes casos se han formulado a partir de las funciones documentadas; falta comprobar el vídeo, asignar marcas temporales y registrar el resultado de cada prueba.
+Aquí se pueden aportar varios vídeos pequeños o uno especificando en qué minuto:segundo está cada caso de uso
 
 | ID | Caso de uso | Acción del usuario o evento | Resultado esperado | Vídeo / minuto |
 | --- | --- | --- | --- | --- |
