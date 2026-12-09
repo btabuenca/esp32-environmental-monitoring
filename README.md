@@ -4,7 +4,7 @@
 ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 
 ## 1. Grupo: SBC25M02
-- **Espacio de trabajo:** [SharePoint SBC25M02](https://upm365.sharepoint.com/sites/SBC25M02)
+**Espacio de trabajo:** [SharePoint SBC25M02](https://upm365.sharepoint.com/sites/SBC25M02)
 
 | Miembro | Nombre y apellidos |
 | --- | --- |
