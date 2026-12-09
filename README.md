@@ -163,11 +163,31 @@ El bot envía telemetría y notificaciones, y admite consultas de la última lec
 
 [Ver captura de una consulta real al bot](docs/img/telegram.jpg).
 
-### 8.4. OTA y bajo consumo
+### 8.4. Actualización remota del firmware (OTA)
 
-La presentación (diap. 8) muestra registros de comprobación de versiones OTA, sin una actualización nueva en esa captura. El README original describe distribución OTA a nodos mediante ESP-NOW. La configuración entregada fija fragmentos de 128 bytes y servicio OTA 2. La tabla de particiones reserva dos slots de 0x1C0000 bytes (1792 KiB cada uno); se debe aportar una prueba de actualización completa.
+Describir cómo se realiza la actualización remota del firmware del dispositivo sin necesidad de conexión física.
 
-La diapositiva 9 reporta 15 µA en deep sleep, 85 mA en modo activo, un ciclo de actividad del 2,17 % y una corriente media de 1,86 mA por nodo. Estas cifras son valores declarados en la presentación; no se aporta método de medición, por lo que no deben considerarse medidas verificadas del conjunto con sensores. Pendiente: medir consumo real y duración de batería bajo condiciones especificadas.
+| Característica | Implementación |
+| --- | --- |
+| Plataforma de alojamiento del binario | ThingsBoard / GitHub Releases / servidor HTTP / otra |
+| URL o repositorio del firmware | |
+| Protocolo de descarga | HTTP / HTTPS / otro |
+| Actualización automática periódica | Sí / No |
+| Frecuencia u horario de comprobación | Ej. todos los días a las 02:00 |
+| Actualización automática por evento | Sí / No. Indicar evento |
+| Actualización manual por el usuario | Sí / No |
+| Mecanismo de activación manual | Telegram / ThingsBoard / interfaz web / Bluetooth / otro |
+| Control de versiones | |
+
+**Política de actualización:**
+
+Describir cuándo, cómo y bajo qué condiciones se inicia una actualización del firmware.
+- [Implementación de la actualización OTA](ruta/al/fichero)
+- [Vídeo demostrativo de actualización OTA](URL) — MM:SS
+
+### 8.5. Política de ahorro energéticos
+El sistema mantiene el procesador principal del ESP32 en modo *deep sleep* durante la mayor parte del tiempo, delegando en el coprocesador ULP la adquisición de datos de los sensores cada 10 segundos. Las lecturas se almacenan en la memoria RTC y, aproximadamente cada minuto, se activa el procesador principal para transmitir los datos acumulados en un único lote (*batch*). De esta forma, se reduce el número de activaciones del procesador y el tiempo de funcionamiento de las comunicaciones inalámbricas, minimizando el consumo energético sin renunciar a la frecuencia de muestreo establecida.
+
 
 ## 9. Limitaciones y aspectos de mejora
 
