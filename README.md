@@ -8,16 +8,14 @@ ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 
 | Miembro | Nombre y apellidos |
 | --- | --- |
-| 1 | Andrei Daniel Cazacu |
-| 2 | Leonardo Chen Jin |
-| 3 | Gabriel Gutiérrez Fuentes |
-| 4 | Santiago Marián Molina |
+| 1 | Alumno1 |
+| 2 | Alumno2 |
+| 3 | Alumno3 |
+| 4 | Alumno4 |
 
 ## 2. Objetivo del proyecto
 
 Desarrollar una red de nodos de monitorización ambiental que permita estudiar el efecto de los bosques urbanos sobre los edificios. Los dispositivos se podrían instalar en interiores y exteriores, a diferentes alturas y orientaciones, para medir temperatura, humedad, calidad del aire (indicador de CO₂), luminosidad y ruido.
-
-La entrega contempla dos dispositivos basados en ESP32: un nodo sensor y un gateway. El gateway recibe las lecturas y las envía a ThingsBoard para visualizarlas y generar alertas; también se ofrece interacción mediante Telegram. El diseño se plantea como escalable para un futuro despliegue en el Campus Sur de la UPM.
 
 ## 3. Prototipo final
 
@@ -35,7 +33,7 @@ La entrega contempla dos dispositivos basados en ESP32: un nodo sensor y un gate
 | Pmod MIC3 | Digilent | 410-312 | 2 | Ruido ambiental (SPI) | [DigiKey](https://www.digikey.es/en/products/detail/digilent-inc/410-312/5246044) |
 | Pmod ALS | Digilent | 410-286 | 2 | Luminosidad (SPI) | [RS 134-6463](https://es.rs-online.com/web/p/kits-de-desarrollo-de-sensores/1346463) |
 | Protoboard de 830 puntos | RS PRO* | — | 2 | Montaje y conexiones | [RS 144-718](https://es.rs-online.com/web/p/placas-de-prueba/0144718) |
-| Cables Dupont macho-macho | RS PRO* | — | No indicada | Interconexión | [RS 555-915](https://es.rs-online.com/web/p/cables-de-puente-para-placas-de-pruebas/0555915) |
+| Cables Dupont macho-macho | RS PRO* | — | 10 | Interconexión | [RS 555-915](https://es.rs-online.com/web/p/cables-de-puente-para-placas-de-pruebas/0555915) |
 
 ## 5. Arquitectura del sistema (SysML)
 
@@ -55,8 +53,6 @@ Topología lógica en estrella sobre ESP-NOW: los nodos intercambian informació
 
 ![Módulos del firmware](docs/img/sysml-firmware.svg)
 
-Los diagramas son vistas conceptuales con notación inspirada en SysML, no modelos SysML nativos. Las dependencias software representan responsabilidades y flujos documentados, no un grafo de llamadas verificado.
-
 Según la presentación, el ULP realiza lecturas cada 10 segundos y el nodo transmite lotes aproximadamente cada minuto. El búfer RTC almacena hasta 350 lecturas (unos 58 minutos de muestreo sin conexión). El sistema asigna marcas temporales Unix a las lecturas y usa sincronización NTP. Los intervalos y la capacidad del búfer coinciden con la configuración entregada.
 
 ### 5.4. Parámetros técnicos del firmware
@@ -75,15 +71,13 @@ Según la presentación, el ULP realiza lecturas cada 10 segundos y el nodo tran
 | Fragmento OTA | 128 bytes | [sdkconfig](sdkconfig) |
 | Particiones OTA | `ota_0`, `ota_1` (1792 KiB cada una) | [partitions.csv](partitions.csv) |
 
-Estos valores corresponden a los archivos entregados; no constituyen una comprobación en ejecución.
-
 ## 6. Diseño electrónico y conexiones
 
 ### 6.1. Circuito esquemático
 
 ![Esquema de conexiones ESP32 y módulos Pmod](docs/img/esquema.png)
 
-- **Herramienta:** Cirkit Designer IDE
+**Herramienta:** Cirkit Designer IDE
 
 El circuito combina dos sensores I²C y dos SPI, alimentados a 3,3 V según el dibujo. Los sensores SPI comparten reloj y línea de datos de salida, con una selección independiente para cada uno.
 
@@ -118,7 +112,7 @@ Aquí se pueden aportar varios vídeos pequeños o uno especificando en qué min
 | CU-06 | Actualizar el firmware | Publicar una nueva versión de firmware | El gateway detecta la actualización y la aplica | — | No demostrado en el vídeo |
 | CU-07 | Ahorrar energía y almacenar lecturas | El dispositivo entra en deep sleep | El ULP obtiene lecturas y se conservan hasta el siguiente envío | — | No demostrado en el vídeo |
 
-## 8. Evidencias sobre implementación de los retos de la asignatura
+## 8. EVIDENCIAS sobre implementación de los retos de la asignatura
 
 **Sí** significa que la funcionalidad se describe como implementada; **No*** indica que no consta su implementación.
 
@@ -177,15 +171,13 @@ La diapositiva 9 reporta 15 µA en deep sleep, 85 mA en modo activo, un ciclo de
 
 ## 9. Limitaciones y aspectos de mejora
 
-| Limitación / aspecto pendiente | Impacto | Mejora propuesta |
+| Limitación / mejora | Impacto | Mejora propuesta |
 | --- | --- | --- |
 | Prototipo de dos dispositivos | No acredita escalabilidad en un campus completo | Ampliar la red y realizar pruebas de cobertura y carga |
 | Búfer de 350 lecturas | Capacidad temporal limitada sin conexión | Validar comportamiento ante desconexiones prolongadas y recuperación |
 | Montaje sobre protoboard | Falta evidencia de protección para exteriores | Diseñar una envolvente y validar instalación exterior |
 | Consumo y autonomía no verificados con metodología | No se puede dimensionar con seguridad la alimentación autónoma | Medir corriente y autonomía del dispositivo completo |
 | Calibración no documentada | Exactitud de las magnitudes no establecida | Contrastar sensores con referencias y documentar calibración |
-
-La primera limitación y la capacidad del búfer proceden de las fuentes; las restantes mejoras son propuestas para completar la validación del prototipo, no fallos constatados por los autores.
 
 ## 10. Coste y dedicación reales
 
@@ -206,7 +198,7 @@ ND = no disponible. La memoria indica disponibilidad en el inventario, pero no e
 
 ### 10.2. Horas de trabajo reales (horas-persona)
 
-| Actividad | Andrei | Leonardo | Gabriel | Santiago | Total (h) |
+| Actividad | Alumno1 | Alumno2 | Alumno3 | Alumno4 | Total (h) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Selección de hardware | ND | ND | ND | ND | ND |
 | Código de sensores | ND | ND | ND | ND | ND |
@@ -216,26 +208,8 @@ ND = no disponible. La memoria indica disponibilidad en el inventario, pero no e
 | Pruebas, documentación y presentación | ND | ND | ND | ND | ND |
 | **Total** | **ND** | **ND** | **ND** | **ND** | **ND** |
 
-La memoria contiene una planificación de siete semanas, no un registro de horas reales. Pendiente de completar a partir de la dedicación efectiva del equipo.
 
-## 11. Reproducción del proyecto (recomendado)
-
-- **Entorno:** Espressif-IDE, ESP-IDF y FreeRTOS.
-- **Componentes propios documentados:** `wmesh` y `thingsboard` (v0.1.0, según la presentación).
-- **Protocolos e interfaces:** Wi-Fi, ESP-NOW, MQTT, HTTP, SNTP, I²C y SPI.
-- **Configuración:** NVS y servidor web integrado.
-- **Versiones:** ESP-IDF 5.5.1 según [dependencies.lock](dependencies.lock), firmware 9 según [CMakeLists.txt](CMakeLists.txt). No publicar claves de red, contraseñas ni tokens.
-
-```bash
-git clone https://github.com/btabuenca/esp32-environmental-monitoring.git
-cd esp32-environmental-monitoring
-idf.py menuconfig
-idf.py build
-idf.py -p PUERTO flash monitor
-```
-
-Sustituir `PUERTO` por el puerto serie real. Procedimiento basado en el README original, no ejecutado en esta revisión. Configurar el dispositivo mediante el AP y el portal `http://192.168.4.1`; asignar rol, nombre y parámetros de red. Revisar credenciales locales antes de compilar o publicar.
-
+## 11. Especificar versiones de software y librería utilizadas
+IDE
+...
 ---
-
-**Fuentes de este ejemplo:** memoria `ProyectoFinalSBCM02.docx` (pp. 1–8) y presentación `PresentacionSBCM02.pptx` (diap. 3–10). También se han consultado `sdkconfig`, `dependencies.lock`, `CMakeLists.txt` y `partitions.csv` entregados, y el árbol de módulos descrito en el README original. Los enlaces a archivos C y ensamblador no se han verificado en el repositorio de destino. Las fotografías y capturas se han extraído de los documentos originales. Los casos de uso, la tabla de retos y el borrador de arquitectura se han organizado para este README.
